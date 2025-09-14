@@ -245,6 +245,7 @@ app.post("/api/quizzes/:id/submit", (req, res) => {
         isCorrect,
         points: isCorrect ? question.points : 0
       });
+      
     });
     
     const percentage = Math.round((correctAnswers / quiz.questions.length) * 100);

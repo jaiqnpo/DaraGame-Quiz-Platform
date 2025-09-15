@@ -113,16 +113,16 @@ export const theme = {
 
 // Answer button colors (like Kahoot)
 export const answerColors = [
-  theme.colors.red,
-  theme.colors.blue,
-  theme.colors.yellow,
-  theme.colors.green
+  '#FF6B6B',
+  '#1E90FF',
+  '#FFD93D',
+  '#32CD32'
 ];
 
 // Answer button gradients
 export const answerGradients = [
-  theme.gradients.red,
-  theme.gradients.blue,
-  theme.gradients.yellow,
-  theme.gradients.green
+  'linear-gradient(135deg, #FF6B6B 0%, #DC143C 100%)',
+  'linear-gradient(135deg, #1E90FF 0%, #4169E1 100%)',
+  'linear-gradient(135deg, #FFD93D 0%, #FFA500 100%)',
+  'linear-gradient(135deg, #32CD32 0%, #228B22 100%)'
 ];

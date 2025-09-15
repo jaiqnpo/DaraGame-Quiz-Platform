@@ -1,161 +1,121 @@
 import React from 'react';
-import { theme } from '../styles/theme';
 
 interface KahootButtonProps {
   children: React.ReactNode;
   onClick?: () => void;
-  href?: string;
-  variant?: 'primary' | 'secondary' | 'success' | 'warning' | 'danger';
+  variant?: 'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info';
   size?: 'sm' | 'md' | 'lg' | 'xl';
   disabled?: boolean;
   className?: string;
-  style?: React.CSSProperties;
+  type?: 'button' | 'submit' | 'reset';
+  href?: string;
+  target?: string;
+  icon?: React.ReactNode;
+  fullWidth?: boolean;
 }
 
 const KahootButton: React.FC<KahootButtonProps> = ({
   children,
   onClick,
-  href,
   variant = 'primary',
   size = 'md',
   disabled = false,
   className = '',
-  style = {}
+  type = 'button',
+  href,
+  target,
+  icon,
+  fullWidth = false
 }) => {
-  const getVariantStyles = () => {
-    switch (variant) {
-      case 'primary':
-        return {
-          background: theme.gradients.purple,
-          color: theme.colors.textLight,
-          boxShadow: theme.shadows.md
-        };
-      case 'secondary':
-        return {
-          background: theme.gradients.blue,
-          color: theme.colors.textLight,
-          boxShadow: theme.shadows.md
-        };
-      case 'success':
-        return {
-          background: theme.gradients.green,
-          color: theme.colors.textLight,
-          boxShadow: theme.shadows.md
-        };
-      case 'warning':
-        return {
-          background: theme.gradients.yellow,
-          color: theme.colors.textPrimary,
-          boxShadow: theme.shadows.md
-        };
-      case 'danger':
-        return {
-          background: theme.gradients.red,
-          color: theme.colors.textLight,
-          boxShadow: theme.shadows.md
-        };
-      default:
-        return {
-          background: theme.gradients.purple,
-          color: theme.colors.textLight,
-          boxShadow: theme.shadows.md
-        };
-    }
+  const baseClasses = 'relative inline-flex items-center justify-center font-bold rounded-2xl transition-all duration-300 transform hover:scale-105 active:scale-95 focus:outline-none focus:ring-4 focus:ring-opacity-50';
+  
+  const variantClasses = {
+    primary: 'text-white shadow-lg hover:shadow-xl',
+    secondary: 'text-gray-700 bg-white border-2 border-gray-300 hover:border-gray-400 shadow-lg hover:shadow-xl',
+    success: 'text-white shadow-lg hover:shadow-xl',
+    warning: 'text-white shadow-lg hover:shadow-xl',
+    danger: 'text-white shadow-lg hover:shadow-xl',
+    info: 'text-white shadow-lg hover:shadow-xl'
   };
 
-  const getSizeStyles = () => {
-    switch (size) {
-      case 'sm':
-        return {
-          padding: `${theme.spacing.sm} ${theme.spacing.md}`,
-          fontSize: theme.typography.fontSize.sm,
-          borderRadius: theme.borderRadius.md
-        };
-      case 'md':
-        return {
-          padding: `${theme.spacing.md} ${theme.spacing.lg}`,
-          fontSize: theme.typography.fontSize.md,
-          borderRadius: theme.borderRadius.lg
-        };
-      case 'lg':
-        return {
-          padding: `${theme.spacing.lg} ${theme.spacing.xl}`,
-          fontSize: theme.typography.fontSize.lg,
-          borderRadius: theme.borderRadius.xl
-        };
-      case 'xl':
-        return {
-          padding: `${theme.spacing.xl} ${theme.spacing.xxl}`,
-          fontSize: theme.typography.fontSize.xl,
-          borderRadius: theme.borderRadius.xxl
-        };
-      default:
-        return {
-          padding: `${theme.spacing.md} ${theme.spacing.lg}`,
-          fontSize: theme.typography.fontSize.md,
-          borderRadius: theme.borderRadius.lg
-        };
-    }
+  const sizeClasses = {
+    sm: 'px-4 py-2 text-sm min-h-[36px]',
+    md: 'px-6 py-3 text-base min-h-[44px]',
+    lg: 'px-8 py-4 text-lg min-h-[52px]',
+    xl: 'px-10 py-5 text-xl min-h-[60px]'
   };
 
-  const buttonStyles: React.CSSProperties = {
-    ...getVariantStyles(),
-    ...getSizeStyles(),
-    border: 'none',
-    cursor: disabled ? 'not-allowed' : 'pointer',
-    fontWeight: theme.typography.fontWeight.bold,
-    fontFamily: theme.typography.fontFamily,
-    textDecoration: 'none',
-    display: 'inline-block',
-    textAlign: 'center',
-    transition: `all ${theme.animations.duration.normal} ${theme.animations.easing.easeInOut}`,
-    opacity: disabled ? 0.6 : 1,
-    transform: disabled ? 'none' : 'translateY(0)',
-    ...style
+  const gradientStyles = {
+    primary: 'linear-gradient(135deg, #7B2CBF 0%, #9D4EDD 100%)',
+    secondary: 'linear-gradient(135deg, #FFFFFF 0%, #F8F9FA 100%)',
+    success: 'linear-gradient(135deg, #32CD32 0%, #228B22 100%)',
+    warning: 'linear-gradient(135deg, #FFD93D 0%, #FFA500 100%)',
+    danger: 'linear-gradient(135deg, #FF6B6B 0%, #DC143C 100%)',
+    info: 'linear-gradient(135deg, #1E90FF 0%, #4169E1 100%)'
   };
 
-  const hoverStyles: React.CSSProperties = {
-    transform: disabled ? 'none' : 'translateY(-2px)',
-    boxShadow: disabled ? theme.shadows.md : theme.shadows.lg
+  const focusRingColors = {
+    primary: 'focus:ring-purple-500',
+    secondary: 'focus:ring-gray-500',
+    success: 'focus:ring-green-500',
+    warning: 'focus:ring-yellow-500',
+    danger: 'focus:ring-red-500',
+    info: 'focus:ring-blue-500'
   };
 
-  const handleMouseEnter = (e: React.MouseEvent<HTMLElement>) => {
-    if (!disabled) {
-      Object.assign(e.currentTarget.style, hoverStyles);
-    }
+  const disabledClasses = disabled 
+    ? 'opacity-50 cursor-not-allowed hover:scale-100 active:scale-100' 
+    : '';
+
+  const widthClasses = fullWidth ? 'w-full' : '';
+
+  const buttonClasses = `
+    ${baseClasses}
+    ${variantClasses[variant]}
+    ${sizeClasses[size]}
+    ${focusRingColors[variant]}
+    ${disabledClasses}
+    ${widthClasses}
+    ${className}
+  `.trim();
+
+  const buttonStyle = {
+    background: gradientStyles[variant],
+    boxShadow: disabled 
+      ? '0 4px 8px rgba(0, 0, 0, 0.1)' 
+      : '0 8px 16px rgba(0, 0, 0, 0.2)'
   };
 
-  const handleMouseLeave = (e: React.MouseEvent<HTMLElement>) => {
-    if (!disabled) {
-      e.currentTarget.style.transform = 'translateY(0)';
-      e.currentTarget.style.boxShadow = theme.shadows.md;
-    }
-  };
+  const content = (
+    <>
+      {icon && <span className="mr-2">{icon}</span>}
+      {children}
+    </>
+  );
 
   if (href) {
     return (
       <a
         href={href}
-        className={className}
-        style={buttonStyles}
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
+        target={target}
+        className={buttonClasses}
+        style={buttonStyle}
+        onClick={disabled ? undefined : onClick}
       >
-        {children}
+        {content}
       </a>
     );
   }
 
   return (
     <button
-      onClick={onClick}
+      type={type}
+      className={buttonClasses}
+      style={buttonStyle}
+      onClick={disabled ? undefined : onClick}
       disabled={disabled}
-      className={className}
-      style={buttonStyles}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
     >
-      {children}
+      {content}
     </button>
   );
 };

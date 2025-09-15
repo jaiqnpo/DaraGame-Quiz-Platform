@@ -108,6 +108,10 @@ const CodeInput: React.FC<CodeInputProps> = ({
           size="lg"
           fullWidth
           className="text-lg font-bold"
+          style={{
+            opacity: !code.trim() ? 0.5 : 1,
+            cursor: !code.trim() ? 'not-allowed' : 'pointer'
+          }}
         >
           Далее
         </KahootButton>

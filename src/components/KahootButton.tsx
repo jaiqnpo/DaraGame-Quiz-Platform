@@ -12,6 +12,7 @@ interface KahootButtonProps {
   target?: string;
   icon?: React.ReactNode;
   fullWidth?: boolean;
+  style?: React.CSSProperties;
 }
 
 const KahootButton: React.FC<KahootButtonProps> = ({
@@ -25,7 +26,8 @@ const KahootButton: React.FC<KahootButtonProps> = ({
   href,
   target,
   icon,
-  fullWidth = false
+  fullWidth = false,
+  style = {}
 }) => {
   const baseClasses = 'relative inline-flex items-center justify-center font-bold rounded-2xl transition-all duration-300 transform hover:scale-105 active:scale-95 focus:outline-none focus:ring-4 focus:ring-opacity-50';
   
@@ -83,7 +85,8 @@ const KahootButton: React.FC<KahootButtonProps> = ({
     background: gradientStyles[variant],
     boxShadow: disabled 
       ? '0 4px 8px rgba(0, 0, 0, 0.1)' 
-      : '0 8px 16px rgba(0, 0, 0, 0.2)'
+      : '0 8px 16px rgba(0, 0, 0, 0.2)',
+    ...style
   };
 
   const content = (

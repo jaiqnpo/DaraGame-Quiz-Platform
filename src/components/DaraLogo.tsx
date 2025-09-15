@@ -55,7 +55,7 @@ const DaraLogo: React.FC<DaraLogoProps> = ({ size = 'lg', className = '' }) => {
           </span>
         </div>
         
-        {/* A - Yellow */}
+        {/* R - Yellow */}
         <div 
           className="flex items-center justify-center rounded-lg"
           style={{
@@ -67,11 +67,11 @@ const DaraLogo: React.FC<DaraLogoProps> = ({ size = 'lg', className = '' }) => {
             className={`font-bold text-white ${letterSize[size]}`}
             style={{ textShadow: '0 2px 4px rgba(0, 0, 0, 0.3)' }}
           >
-            A
+            R
           </span>
         </div>
         
-        {/* R - Blue */}
+        {/* A - Blue */}
         <div 
           className="flex items-center justify-center rounded-lg"
           style={{
@@ -83,7 +83,7 @@ const DaraLogo: React.FC<DaraLogoProps> = ({ size = 'lg', className = '' }) => {
             className={`font-bold text-white ${letterSize[size]}`}
             style={{ textShadow: '0 2px 4px rgba(0, 0, 0, 0.3)' }}
           >
-            R
+            A
           </span>
         </div>
       </div>

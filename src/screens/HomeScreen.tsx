@@ -5,6 +5,10 @@ import Modal from '../components/Modal';
 import DaraLogo from '../components/DaraLogo';
 import KahootButton from '../components/KahootButton';
 import CodeInput from '../components/CodeInput';
+import ProfileScreen from './ProfileScreen';
+import WaitingScreen from './WaitingScreen';
+import QuestionScreen from './QuestionScreen';
+import ResultsScreen from './ResultsScreen';
 
 const HomeScreen: React.FC = () => {
   const [quizzes, setQuizzes] = useState<QuizListItem[]>([]);
@@ -12,6 +16,36 @@ const HomeScreen: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [showJoinModal, setShowJoinModal] = useState(false);
   const [showCreateModal, setShowCreateModal] = useState(false);
+  
+  // Navigation state
+  const [currentScreen, setCurrentScreen] = useState<'home' | 'profile' | 'waiting' | 'question' | 'results'>('home');
+  const [userName, setUserName] = useState('');
+  const [quizCode, setQuizCode] = useState('');
+  const [currentQuestion, setCurrentQuestion] = useState(0);
+  const [participants, setParticipants] = useState<Array<{id: string, name: string, isConnected: boolean}>>([]);
+  const [timeLeft, setTimeLeft] = useState(20);
+
+  // Sample quiz data
+  const sampleQuiz = {
+    id: 'sample-quiz',
+    title: 'Тестовая викторина',
+    questions: [
+      {
+        id: 'q1',
+        text: 'Inches better raw-steak lived animagus portkey potion. Diddykins spider aurors you-know-who the requirement erised chocolate gringotts of. Come many floo the?',
+        options: ['Готов', 'Готов', 'Готов', 'Готов'],
+        correctAnswer: 0,
+        timeLimit: 20
+      },
+      {
+        id: 'q2',
+        text: 'Какой язык программирования используется для создания веб-сайтов?',
+        options: ['JavaScript', 'Python', 'Java', 'C++'],
+        correctAnswer: 0,
+        timeLimit: 20
+      }
+    ]
+  };
 
   useEffect(() => {
     loadQuizzes();
@@ -43,13 +77,56 @@ const HomeScreen: React.FC = () => {
 
   const handleJoinQuiz = (code: string) => {
     console.log('Присоединяемся к викторине с кодом:', code);
-    // Здесь будет логика присоединения к викторине
-    window.location.href = `/quiz/${code}`;
+    setQuizCode(code);
+    setCurrentScreen('profile');
   };
 
   const handleCreateQuiz = () => {
     console.log('Создаем новую викторину');
     window.location.href = '/teacher';
+  };
+
+  const handleProfileReady = (name: string) => {
+    setUserName(name);
+    setParticipants([{ id: '1', name, isConnected: true }]);
+    setCurrentScreen('waiting');
+  };
+
+  const handleStartQuiz = () => {
+    setCurrentQuestion(0);
+    setTimeLeft(sampleQuiz.questions[0].timeLimit || 20);
+    setCurrentScreen('question');
+  };
+
+  const handleAnswer = (answerIndex: number) => {
+    console.log('Ответ выбран:', answerIndex);
+    // Здесь будет логика обработки ответа
+  };
+
+  const handleNextQuestion = () => {
+    if (currentQuestion < sampleQuiz.questions.length - 1) {
+      setCurrentQuestion(currentQuestion + 1);
+      setTimeLeft(sampleQuiz.questions[currentQuestion + 1].timeLimit || 20);
+    } else {
+      // Викторина завершена
+      setCurrentScreen('results');
+    }
+  };
+
+  const handlePlayAgain = () => {
+    setCurrentScreen('home');
+    setUserName('');
+    setQuizCode('');
+    setCurrentQuestion(0);
+    setParticipants([]);
+  };
+
+  const handleBackToHome = () => {
+    setCurrentScreen('home');
+    setUserName('');
+    setQuizCode('');
+    setCurrentQuestion(0);
+    setParticipants([]);
   };
 
   if (loading) {
@@ -90,6 +167,56 @@ const HomeScreen: React.FC = () => {
     );
   }
 
+  // Render different screens based on current state
+  if (currentScreen === 'profile') {
+    return <ProfileScreen onReady={handleProfileReady} onBack={handleBackToHome} />;
+  }
+
+  if (currentScreen === 'waiting') {
+    return (
+      <WaitingScreen
+        quizCode={quizCode}
+        participants={participants}
+        onStart={handleStartQuiz}
+        onBack={handleBackToHome}
+      />
+    );
+  }
+
+  if (currentScreen === 'question') {
+    return (
+      <QuestionScreen
+        question={sampleQuiz.questions[currentQuestion]}
+        questionNumber={currentQuestion + 1}
+        totalQuestions={sampleQuiz.questions.length}
+        timeLeft={timeLeft}
+        onAnswer={handleAnswer}
+        onNext={handleNextQuestion}
+      />
+    );
+  }
+
+  if (currentScreen === 'results') {
+    const results = [
+      {
+        participant: { id: '1', name: userName, score: 1000 },
+        position: 1,
+        score: 1000,
+        accuracy: 85
+      }
+    ];
+    
+    return (
+      <ResultsScreen
+        results={results}
+        totalQuestions={sampleQuiz.questions.length}
+        onPlayAgain={handlePlayAgain}
+        onBack={handleBackToHome}
+      />
+    );
+  }
+
+  // Home screen
   return (
     <div style={{
       minHeight: '100vh',

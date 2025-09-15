@@ -1,6 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { QuizListItem } from '../types';
 import apiService from '../services/api';
+import { theme } from '../styles/theme';
+import KahootButton from '../components/KahootButton';
+import QuizCard from '../components/QuizCard';
 
 const HomeScreen: React.FC = () => {
   const [quizzes, setQuizzes] = useState<QuizListItem[]>([]);
@@ -37,136 +40,285 @@ const HomeScreen: React.FC = () => {
 
   if (loading) {
     return (
-      <div style={{ padding: '20px', textAlign: 'center' }}>
-        <h2>Загрузка викторин...</h2>
-        <p>Подключение к серверу...</p>
-        <p>Проверьте консоль браузера (F12) для отладки</p>
+      <div style={{
+        padding: theme.spacing.xxxl,
+        textAlign: 'center',
+        background: theme.gradients.purple,
+        minHeight: '100vh',
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'center',
+        alignItems: 'center'
+      }}>
+        <div style={{
+          background: theme.colors.surface,
+          padding: theme.spacing.xxxl,
+          borderRadius: theme.borderRadius.xxl,
+          boxShadow: theme.shadows.xl,
+          maxWidth: '500px',
+          width: '100%'
+        }}>
+          <div style={{
+            width: '60px',
+            height: '60px',
+            border: `4px solid ${theme.colors.purple}`,
+            borderTop: `4px solid transparent`,
+            borderRadius: theme.borderRadius.round,
+            animation: 'spin 1s linear infinite',
+            margin: '0 auto 20px'
+          }}></div>
+          <h2 style={{
+            fontSize: theme.typography.fontSize.xxl,
+            fontWeight: theme.typography.fontWeight.bold,
+            color: theme.colors.textPrimary,
+            margin: 0,
+            marginBottom: theme.spacing.md
+          }}>
+            Загрузка викторин...
+          </h2>
+          <p style={{
+            fontSize: theme.typography.fontSize.lg,
+            color: theme.colors.textSecondary,
+            margin: 0
+          }}>
+            Подключение к серверу...
+          </p>
+        </div>
       </div>
     );
   }
 
   if (error) {
     return (
-      <div style={{ padding: '20px', textAlign: 'center' }}>
-        <h2>Ошибка подключения</h2>
-        <p style={{ color: 'red' }}>{error}</p>
-        <button onClick={loadQuizzes} style={{ 
-          padding: '10px 20px', 
-          marginTop: '10px',
-          backgroundColor: '#007bff',
-          color: 'white',
-          border: 'none',
-          borderRadius: '5px',
-          cursor: 'pointer'
+      <div style={{
+        padding: theme.spacing.xxxl,
+        textAlign: 'center',
+        background: theme.gradients.red,
+        minHeight: '100vh',
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'center',
+        alignItems: 'center'
+      }}>
+        <div style={{
+          background: theme.colors.surface,
+          padding: theme.spacing.xxxl,
+          borderRadius: theme.borderRadius.xxl,
+          boxShadow: theme.shadows.xl,
+          maxWidth: '500px',
+          width: '100%'
         }}>
-          Попробовать снова
-        </button>
-        <div style={{ marginTop: '20px', fontSize: '14px', color: '#666' }}>
-          <p>Убедитесь, что бэкенд запущен на http://localhost:5000</p>
-          <p>Команда для запуска бэкенда: npm run server:dev</p>
+          <div style={{
+            fontSize: '60px',
+            marginBottom: theme.spacing.lg
+          }}>
+            ⚠️
+          </div>
+          <h2 style={{
+            fontSize: theme.typography.fontSize.xxl,
+            fontWeight: theme.typography.fontWeight.bold,
+            color: theme.colors.error,
+            margin: 0,
+            marginBottom: theme.spacing.md
+          }}>
+            Ошибка подключения
+          </h2>
+          <p style={{
+            fontSize: theme.typography.fontSize.lg,
+            color: theme.colors.textSecondary,
+            margin: 0,
+            marginBottom: theme.spacing.xl
+          }}>
+            {error}
+          </p>
+          <KahootButton
+            variant="primary"
+            size="lg"
+            onClick={loadQuizzes}
+          >
+            🔄 Попробовать снова
+          </KahootButton>
         </div>
       </div>
     );
   }
 
+  const handleJoinQuiz = (quizId: string) => {
+    window.location.href = `/quiz/${quizId}`;
+  };
+
   return (
-    <div style={{ padding: '20px' }}>
-      <h1>DaraGame Quiz Platform</h1>
-      <p style={{ fontSize: '18px', color: '#666', marginBottom: '30px' }}>
-        Интерактивная платформа для проведения викторин в реальном времени
-      </p>
-      
-      <div style={{ display: 'flex', gap: '20px', marginBottom: '30px' }}>
-        <a 
-          href="/teacher" 
-          style={{
-            padding: '15px 30px',
-            backgroundColor: '#007bff',
-            color: 'white',
-            textDecoration: 'none',
-            borderRadius: '8px',
-            fontSize: '16px',
-            fontWeight: 'bold',
-            display: 'inline-block'
-          }}
-        >
-          👨‍🏫 Панель учителя
-        </a>
-        <a 
-          href="/quiz/join" 
-          style={{
-            padding: '15px 30px',
-            backgroundColor: '#28a745',
-            color: 'white',
-            textDecoration: 'none',
-            borderRadius: '8px',
-            fontSize: '16px',
-            fontWeight: 'bold',
-            display: 'inline-block'
-          }}
-        >
-          👨‍🎓 Присоединиться к викторине
-        </a>
+    <div style={{
+      minHeight: '100vh',
+      background: theme.gradients.purple,
+      padding: theme.spacing.xl
+    }}>
+      {/* Header */}
+      <div style={{
+        textAlign: 'center',
+        marginBottom: theme.spacing.xxxl
+      }}>
+        <h1 style={{
+          fontSize: theme.typography.fontSize.xxxl,
+          fontWeight: theme.typography.fontWeight.extrabold,
+          color: theme.colors.textLight,
+          margin: 0,
+          marginBottom: theme.spacing.md,
+          textShadow: theme.shadows.glow
+        }}>
+          🎯 DaraGame Quiz Platform
+        </h1>
+        <p style={{
+          fontSize: theme.typography.fontSize.xl,
+          color: theme.colors.textLight,
+          margin: 0,
+          opacity: 0.9
+        }}>
+          Интерактивная платформа для проведения викторин в реальном времени
+        </p>
       </div>
       
-      <h2>Доступные викторины</h2>
+      {/* Action Buttons */}
+      <div style={{
+        display: 'flex',
+        gap: theme.spacing.xl,
+        marginBottom: theme.spacing.xxxl,
+        justifyContent: 'center',
+        flexWrap: 'wrap'
+      }}>
+        <KahootButton
+          href="/teacher"
+          variant="primary"
+          size="xl"
+        >
+          👨‍🏫 Панель учителя
+        </KahootButton>
+        <KahootButton
+          href="/quiz/join"
+          variant="success"
+          size="xl"
+        >
+          👨‍🎓 Присоединиться к викторине
+        </KahootButton>
+      </div>
       
-      {quizzes.length === 0 ? (
-        <p>Викторины не найдены</p>
-      ) : (
-        <div style={{ display: 'grid', gap: '20px', marginTop: '20px' }}>
-          {quizzes.map((quiz) => (
-            <div key={quiz.id} style={{
-              border: '1px solid #ddd',
-              borderRadius: '8px',
-              padding: '20px',
-              backgroundColor: '#f9f9f9'
+      {/* Quizzes Section */}
+      <div style={{
+        background: theme.colors.surface,
+        borderRadius: theme.borderRadius.xxl,
+        padding: theme.spacing.xxxl,
+        boxShadow: theme.shadows.xl,
+        marginBottom: theme.spacing.xxxl
+      }}>
+        <h2 style={{
+          fontSize: theme.typography.fontSize.xxl,
+          fontWeight: theme.typography.fontWeight.bold,
+          color: theme.colors.textPrimary,
+          margin: 0,
+          marginBottom: theme.spacing.xl,
+          textAlign: 'center'
+        }}>
+          🎮 Доступные викторины
+        </h2>
+        
+        {quizzes.length === 0 ? (
+          <div style={{
+            textAlign: 'center',
+            padding: theme.spacing.xxxl,
+            color: theme.colors.textSecondary
+          }}>
+            <div style={{ fontSize: '60px', marginBottom: theme.spacing.lg }}>📚</div>
+            <p style={{ fontSize: theme.typography.fontSize.lg, margin: 0 }}>
+              Викторины не найдены
+            </p>
+          </div>
+        ) : (
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))',
+            gap: theme.spacing.xl
+          }}>
+            {quizzes.map((quiz) => (
+              <QuizCard
+                key={quiz.id}
+                quiz={quiz}
+                onJoin={handleJoinQuiz}
+              />
+            ))}
+          </div>
+        )}
+      </div>
+      
+      {/* Instructions */}
+      <div style={{
+        background: theme.colors.surface,
+        borderRadius: theme.borderRadius.xxl,
+        padding: theme.spacing.xxxl,
+        boxShadow: theme.shadows.xl
+      }}>
+        <h3 style={{
+          fontSize: theme.typography.fontSize.xxl,
+          fontWeight: theme.typography.fontWeight.bold,
+          color: theme.colors.textPrimary,
+          margin: 0,
+          marginBottom: theme.spacing.xl,
+          textAlign: 'center'
+        }}>
+          📖 Как использовать
+        </h3>
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+          gap: theme.spacing.xl
+        }}>
+          <div style={{
+            background: theme.gradients.blue,
+            color: theme.colors.textLight,
+            padding: theme.spacing.xl,
+            borderRadius: theme.borderRadius.xl,
+            boxShadow: theme.shadows.md
+          }}>
+            <h4 style={{
+              fontSize: theme.typography.fontSize.lg,
+              fontWeight: theme.typography.fontWeight.bold,
+              margin: 0,
+              marginBottom: theme.spacing.md
             }}>
-              <h3>{quiz.title}</h3>
-              <p>{quiz.description}</p>
-              <div style={{ display: 'flex', gap: '20px', marginTop: '10px', fontSize: '14px' }}>
-                <span>Вопросов: {quiz.questionCount}</span>
-                <span>Баллов: {quiz.totalPoints}</span>
-                <span>Время: {Math.floor(quiz.timeLimit / 60)} мин</span>
-              </div>
-              <div style={{ marginTop: '15px' }}>
-                <a 
-                  href={`/quiz/${quiz.id}`}
-                  style={{
-                    padding: '8px 16px',
-                    backgroundColor: '#28a745',
-                    color: 'white',
-                    textDecoration: 'none',
-                    borderRadius: '4px',
-                    marginRight: '10px'
-                  }}
-                >
-                  Присоединиться
-                </a>
-                <span style={{ fontSize: '12px', color: '#666' }}>
-                  ID: {quiz.id}
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
-      
-      <div style={{ marginTop: '30px', padding: '20px', backgroundColor: '#e9ecef', borderRadius: '8px' }}>
-        <h3>Как использовать</h3>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px', marginTop: '15px' }}>
-          <div>
-            <h4>Для учителей:</h4>
-            <ol style={{ paddingLeft: '20px' }}>
+              👨‍🏫 Для учителей:
+            </h4>
+            <ol style={{
+              paddingLeft: theme.spacing.lg,
+              margin: 0,
+              fontSize: theme.typography.fontSize.md,
+              lineHeight: 1.6
+            }}>
               <li>Перейдите в "Панель учителя"</li>
               <li>Выберите викторину и введите ваше имя</li>
               <li>Создайте комнату и поделитесь ID с учениками</li>
               <li>Начните викторину, когда все присоединятся</li>
             </ol>
           </div>
-          <div>
-            <h4>Для студентов:</h4>
-            <ol style={{ paddingLeft: '20px' }}>
+          <div style={{
+            background: theme.gradients.green,
+            color: theme.colors.textLight,
+            padding: theme.spacing.xl,
+            borderRadius: theme.borderRadius.xl,
+            boxShadow: theme.shadows.md
+          }}>
+            <h4 style={{
+              fontSize: theme.typography.fontSize.lg,
+              fontWeight: theme.typography.fontWeight.bold,
+              margin: 0,
+              marginBottom: theme.spacing.md
+            }}>
+              👨‍🎓 Для студентов:
+            </h4>
+            <ol style={{
+              paddingLeft: theme.spacing.lg,
+              margin: 0,
+              fontSize: theme.typography.fontSize.md,
+              lineHeight: 1.6
+            }}>
               <li>Получите ID комнаты от учителя</li>
               <li>Перейдите в "Присоединиться к викторине"</li>
               <li>Введите ID комнаты и ваше имя</li>

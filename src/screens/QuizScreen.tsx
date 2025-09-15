@@ -1,6 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import socketService from '../services/socketService';
+import { theme } from '../styles/theme';
+import KahootButton from '../components/KahootButton';
+import AnswerButton from '../components/AnswerButton';
 
 const QuizScreen: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -93,75 +96,224 @@ const QuizScreen: React.FC = () => {
 
   if (!isJoined) {
     return (
-      <div style={{ padding: '20px', maxWidth: '500px', margin: '0 auto' }}>
-        <h1>Присоединиться к викторине</h1>
-        
-        <div style={{ marginBottom: '20px' }}>
-          <label style={{ display: 'block', marginBottom: '10px' }}>
-            ID комнаты:
-            <input
-              type="text"
-              value={roomId}
-              onChange={(e) => setRoomId(e.target.value)}
-              style={{ marginLeft: '10px', padding: '8px', width: '200px' }}
-              placeholder="Введите ID комнаты"
-            />
-          </label>
-        </div>
-        
-        <div style={{ marginBottom: '20px' }}>
-          <label style={{ display: 'block', marginBottom: '10px' }}>
-            Ваше имя:
-            <input
-              type="text"
-              value={studentName}
-              onChange={(e) => setStudentName(e.target.value)}
-              style={{ marginLeft: '10px', padding: '8px', width: '200px' }}
-              placeholder="Введите ваше имя"
-            />
-          </label>
-        </div>
-        
-        {error && (
-          <div style={{ color: 'red', marginBottom: '15px' }}>
-            {error}
+      <div style={{
+        minHeight: '100vh',
+        background: theme.gradients.purple,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: theme.spacing.xl
+      }}>
+        <div style={{
+          background: theme.colors.surface,
+          borderRadius: theme.borderRadius.xxl,
+          padding: theme.spacing.xxxl,
+          boxShadow: theme.shadows.xl,
+          maxWidth: '500px',
+          width: '100%',
+          textAlign: 'center'
+        }}>
+          <div style={{
+            fontSize: '80px',
+            marginBottom: theme.spacing.lg
+          }}>
+            🎯
           </div>
-        )}
-        
-        <button
-          onClick={joinRoom}
-          disabled={!roomId || !studentName}
-          style={{
-            padding: '10px 20px',
-            backgroundColor: '#007bff',
-            color: 'white',
-            border: 'none',
-            borderRadius: '5px',
-            cursor: 'pointer',
-            fontSize: '16px'
-          }}
-        >
-          Присоединиться
-        </button>
+          
+          <h1 style={{
+            fontSize: theme.typography.fontSize.xxxl,
+            fontWeight: theme.typography.fontWeight.bold,
+            color: theme.colors.textPrimary,
+            margin: 0,
+            marginBottom: theme.spacing.lg
+          }}>
+            Присоединиться к викторине
+          </h1>
+          
+          <div style={{
+            display: 'flex',
+            flexDirection: 'column',
+            gap: theme.spacing.lg,
+            marginBottom: theme.spacing.xl
+          }}>
+            <div>
+              <label style={{
+                display: 'block',
+                fontSize: theme.typography.fontSize.lg,
+                fontWeight: theme.typography.fontWeight.medium,
+                color: theme.colors.textPrimary,
+                marginBottom: theme.spacing.sm,
+                textAlign: 'left'
+              }}>
+                🏠 ID комнаты:
+              </label>
+              <input
+                type="text"
+                value={roomId}
+                onChange={(e) => setRoomId(e.target.value)}
+                style={{
+                  width: '100%',
+                  padding: theme.spacing.md,
+                  fontSize: theme.typography.fontSize.lg,
+                  border: `2px solid ${theme.colors.purple}`,
+                  borderRadius: theme.borderRadius.lg,
+                  outline: 'none',
+                  transition: `all ${theme.animations.duration.normal} ${theme.animations.easing.easeInOut}`
+                }}
+                placeholder="Введите ID комнаты"
+                onFocus={(e) => {
+                  e.target.style.borderColor = theme.colors.blue;
+                  e.target.style.boxShadow = theme.shadows.glow;
+                }}
+                onBlur={(e) => {
+                  e.target.style.borderColor = theme.colors.purple;
+                  e.target.style.boxShadow = 'none';
+                }}
+              />
+            </div>
+            
+            <div>
+              <label style={{
+                display: 'block',
+                fontSize: theme.typography.fontSize.lg,
+                fontWeight: theme.typography.fontWeight.medium,
+                color: theme.colors.textPrimary,
+                marginBottom: theme.spacing.sm,
+                textAlign: 'left'
+              }}>
+                👤 Ваше имя:
+              </label>
+              <input
+                type="text"
+                value={studentName}
+                onChange={(e) => setStudentName(e.target.value)}
+                style={{
+                  width: '100%',
+                  padding: theme.spacing.md,
+                  fontSize: theme.typography.fontSize.lg,
+                  border: `2px solid ${theme.colors.purple}`,
+                  borderRadius: theme.borderRadius.lg,
+                  outline: 'none',
+                  transition: `all ${theme.animations.duration.normal} ${theme.animations.easing.easeInOut}`
+                }}
+                placeholder="Введите ваше имя"
+                onFocus={(e) => {
+                  e.target.style.borderColor = theme.colors.blue;
+                  e.target.style.boxShadow = theme.shadows.glow;
+                }}
+                onBlur={(e) => {
+                  e.target.style.borderColor = theme.colors.purple;
+                  e.target.style.boxShadow = 'none';
+                }}
+              />
+            </div>
+          </div>
+          
+          {error && (
+            <div style={{
+              background: theme.gradients.red,
+              color: theme.colors.textLight,
+              padding: theme.spacing.md,
+              borderRadius: theme.borderRadius.lg,
+              marginBottom: theme.spacing.lg,
+              fontSize: theme.typography.fontSize.md,
+              fontWeight: theme.typography.fontWeight.medium
+            }}>
+              ⚠️ {error}
+            </div>
+          )}
+          
+          <KahootButton
+            onClick={joinRoom}
+            disabled={!roomId || !studentName}
+            variant="primary"
+            size="xl"
+          >
+            🚀 Присоединиться к игре
+          </KahootButton>
+        </div>
       </div>
     );
   }
 
   if (quizStatus === 'waiting') {
     return (
-      <div style={{ padding: '20px', textAlign: 'center' }}>
-        <h1>Ожидание начала викторины</h1>
-        <p>Учитель скоро начнет викторину...</p>
-        <div style={{ marginTop: '20px' }}>
-          <div style={{ 
-            width: '50px', 
-            height: '50px', 
-            border: '5px solid #f3f3f3',
-            borderTop: '5px solid #007bff',
-            borderRadius: '50%',
-            animation: 'spin 1s linear infinite',
-            margin: '0 auto'
-          }}></div>
+      <div style={{
+        minHeight: '100vh',
+        background: theme.gradients.blue,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: theme.spacing.xl
+      }}>
+        <div style={{
+          background: theme.colors.surface,
+          borderRadius: theme.borderRadius.xxl,
+          padding: theme.spacing.xxxl,
+          boxShadow: theme.shadows.xl,
+          maxWidth: '600px',
+          width: '100%',
+          textAlign: 'center'
+        }}>
+          <div style={{
+            fontSize: '100px',
+            marginBottom: theme.spacing.lg,
+            animation: 'pulse 2s infinite'
+          }}>
+            ⏳
+          </div>
+          
+          <h1 style={{
+            fontSize: theme.typography.fontSize.xxxl,
+            fontWeight: theme.typography.fontWeight.bold,
+            color: theme.colors.textPrimary,
+            margin: 0,
+            marginBottom: theme.spacing.md
+          }}>
+            Ожидание начала викторины
+          </h1>
+          
+          <p style={{
+            fontSize: theme.typography.fontSize.xl,
+            color: theme.colors.textSecondary,
+            margin: 0,
+            marginBottom: theme.spacing.xl
+          }}>
+            Учитель скоро начнет викторину...
+          </p>
+          
+          <div style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: theme.spacing.md,
+            marginBottom: theme.spacing.lg
+          }}>
+            <div style={{
+              width: '60px',
+              height: '60px',
+              border: `4px solid ${theme.colors.blue}`,
+              borderTop: `4px solid transparent`,
+              borderRadius: theme.borderRadius.round,
+              animation: 'spin 1s linear infinite'
+            }}></div>
+            <span style={{
+              fontSize: theme.typography.fontSize.lg,
+              color: theme.colors.textSecondary
+            }}>
+              Подготовка к игре...
+            </span>
+          </div>
+          
+          <div style={{
+            background: theme.gradients.purple,
+            color: theme.colors.textLight,
+            padding: theme.spacing.lg,
+            borderRadius: theme.borderRadius.lg,
+            fontSize: theme.typography.fontSize.md
+          }}>
+            🎮 Готовы к увлекательной викторине!
+          </div>
         </div>
       </div>
     );
@@ -211,82 +363,153 @@ const QuizScreen: React.FC = () => {
   }
 
   return (
-    <div style={{ padding: '20px', maxWidth: '800px', margin: '0 auto' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-        <h2>Вопрос {questionNumber} из {totalQuestions}</h2>
-        <div style={{ 
-          fontSize: '18px', 
-          fontWeight: 'bold',
-          color: timeLeft < 10 ? 'red' : 'black'
+    <div style={{
+      minHeight: '100vh',
+      background: theme.gradients.purple,
+      padding: theme.spacing.xl
+    }}>
+      {/* Header */}
+      <div style={{
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        marginBottom: theme.spacing.xl,
+        background: theme.colors.surface,
+        padding: theme.spacing.lg,
+        borderRadius: theme.borderRadius.xl,
+        boxShadow: theme.shadows.lg
+      }}>
+        <div style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: theme.spacing.md
+        }}>
+          <div style={{
+            background: theme.gradients.blue,
+            color: theme.colors.textLight,
+            padding: `${theme.spacing.sm} ${theme.spacing.md}`,
+            borderRadius: theme.borderRadius.lg,
+            fontSize: theme.typography.fontSize.lg,
+            fontWeight: theme.typography.fontWeight.bold
+          }}>
+            Вопрос {questionNumber} из {totalQuestions}
+          </div>
+        </div>
+        
+        <div style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: theme.spacing.sm,
+          background: timeLeft < 10 ? theme.gradients.red : theme.gradients.green,
+          color: theme.colors.textLight,
+          padding: `${theme.spacing.sm} ${theme.spacing.lg}`,
+          borderRadius: theme.borderRadius.lg,
+          fontSize: theme.typography.fontSize.xl,
+          fontWeight: theme.typography.fontWeight.bold,
+          animation: timeLeft < 10 ? 'pulse 1s infinite' : 'none'
         }}>
           ⏰ {timeLeft}с
         </div>
       </div>
       
-      <div style={{ 
-        padding: '30px', 
-        border: '2px solid #007bff', 
-        borderRadius: '15px', 
-        marginBottom: '30px',
-        backgroundColor: '#f8f9fa'
+      {/* Question Card */}
+      <div style={{
+        background: theme.colors.surface,
+        borderRadius: theme.borderRadius.xxl,
+        padding: theme.spacing.xxxl,
+        boxShadow: theme.shadows.xl,
+        marginBottom: theme.spacing.xl,
+        border: `4px solid ${theme.colors.purple}`
       }}>
-        <h3 style={{ fontSize: '24px', marginBottom: '30px' }}>
+        <h3 style={{
+          fontSize: theme.typography.fontSize.xxxl,
+          fontWeight: theme.typography.fontWeight.bold,
+          color: theme.colors.textPrimary,
+          margin: 0,
+          marginBottom: theme.spacing.xxxl,
+          textAlign: 'center',
+          lineHeight: 1.4
+        }}>
           {currentQuestion?.text}
         </h3>
         
-        <div style={{ display: 'grid', gap: '15px' }}>
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+          gap: theme.spacing.lg
+        }}>
           {currentQuestion?.options.map((option: string, index: number) => (
-            <button
+            <AnswerButton
               key={index}
+              option={option}
+              index={index}
+              isSelected={selectedAnswer === index}
+              isSubmitted={answerSubmitted}
               onClick={() => !answerSubmitted && setSelectedAnswer(index)}
               disabled={answerSubmitted}
-              style={{
-                padding: '15px 20px',
-                border: '2px solid #ddd',
-                borderRadius: '10px',
-                backgroundColor: selectedAnswer === index ? '#007bff' : 'white',
-                color: selectedAnswer === index ? 'white' : 'black',
-                cursor: answerSubmitted ? 'not-allowed' : 'pointer',
-                fontSize: '16px',
-                textAlign: 'left',
-                transition: 'all 0.2s'
-              }}
-            >
-              {String.fromCharCode(65 + index)}. {option}
-            </button>
+            />
           ))}
         </div>
       </div>
       
+      {/* Error Message */}
       {error && (
-        <div style={{ color: 'red', marginBottom: '15px', textAlign: 'center' }}>
-          {error}
+        <div style={{
+          background: theme.gradients.red,
+          color: theme.colors.textLight,
+          padding: theme.spacing.lg,
+          borderRadius: theme.borderRadius.lg,
+          marginBottom: theme.spacing.lg,
+          textAlign: 'center',
+          fontSize: theme.typography.fontSize.lg,
+          fontWeight: theme.typography.fontWeight.medium
+        }}>
+          ⚠️ {error}
         </div>
       )}
       
+      {/* Submit Button or Status */}
       {!answerSubmitted ? (
         <div style={{ textAlign: 'center' }}>
-          <button
+          <KahootButton
             onClick={submitAnswer}
             disabled={selectedAnswer === null}
-            style={{
-              padding: '15px 30px',
-              backgroundColor: selectedAnswer !== null ? '#28a745' : '#6c757d',
-              color: 'white',
-              border: 'none',
-              borderRadius: '10px',
-              cursor: selectedAnswer !== null ? 'pointer' : 'not-allowed',
-              fontSize: '18px',
-              fontWeight: 'bold'
-            }}
+            variant={selectedAnswer !== null ? 'success' : 'secondary'}
+            size="xl"
           >
-            Отправить ответ
-          </button>
+            {selectedAnswer !== null ? '🚀 Отправить ответ' : 'Выберите ответ'}
+          </KahootButton>
         </div>
       ) : (
-        <div style={{ textAlign: 'center', padding: '20px', backgroundColor: '#d4edda', borderRadius: '10px' }}>
-          <h3 style={{ color: '#155724' }}>Ответ отправлен!</h3>
-          <p>Ожидайте следующего вопроса...</p>
+        <div style={{
+          textAlign: 'center',
+          background: theme.gradients.green,
+          color: theme.colors.textLight,
+          padding: theme.spacing.xl,
+          borderRadius: theme.borderRadius.xl,
+          boxShadow: theme.shadows.lg
+        }}>
+          <div style={{
+            fontSize: '60px',
+            marginBottom: theme.spacing.md
+          }}>
+            ✅
+          </div>
+          <h3 style={{
+            fontSize: theme.typography.fontSize.xxl,
+            fontWeight: theme.typography.fontWeight.bold,
+            margin: 0,
+            marginBottom: theme.spacing.sm
+          }}>
+            Ответ отправлен!
+          </h3>
+          <p style={{
+            fontSize: theme.typography.fontSize.lg,
+            margin: 0,
+            opacity: 0.9
+          }}>
+            Ожидайте следующего вопроса...
+          </p>
         </div>
       )}
     </div>

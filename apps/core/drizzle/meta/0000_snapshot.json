@@ -1,0 +1,752 @@
+{
+  "id": "00000000-0000-0000-0000-000000000000",
+  "prevId": "",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.dg_users": {
+      "name": "dg_users",
+      "schema": "",
+      "columns": {
+        "id_": {
+          "name": "id_",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "uuid_generate_v7()"
+        },
+        "removed_": {
+          "name": "removed_",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "create_date_": {
+          "name": "create_date_",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "modify_date_": {
+          "name": "modify_date_",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "modify_user_id_": {
+          "name": "modify_user_id_",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "enabled_": {
+          "name": "enabled_",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        },
+        "phone_": {
+          "name": "phone_",
+          "type": "varchar(15)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "firstname_": {
+          "name": "firstname_",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "lastname_": {
+          "name": "lastname_",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "patronymic_": {
+          "name": "patronymic_",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "email_": {
+          "name": "email_",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "school_": {
+          "name": "school_",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "password_hash_": {
+          "name": "password_hash_",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "dara_id_": {
+          "name": "dara_id_",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "passcode_": {
+          "name": "passcode_",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "thinking_style_": {
+          "name": "thinking_style_",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "idx_dg_users_dara_id": {
+          "name": "idx_dg_users_dara_id",
+          "columns": [
+            {
+              "expression": "dara_id_",
+              "asc": true,
+              "nulls": "last",
+              "opclass": "text_ops",
+              "isExpression": false
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "where": "(removed_ = false)",
+          "with": {}
+        },
+        "idx_dg_users_enabled_removed": {
+          "name": "idx_dg_users_enabled_removed",
+          "columns": [
+            {
+              "expression": "enabled_",
+              "asc": true,
+              "nulls": "last",
+              "opclass": "bool_ops",
+              "isExpression": false
+            },
+            {
+              "expression": "removed_",
+              "asc": true,
+              "nulls": "last",
+              "opclass": "bool_ops",
+              "isExpression": false
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "where": "(removed_ = false)",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "dg_users_phone__key": {
+          "columns": [
+            "phone_"
+          ],
+          "nullsNotDistinct": false,
+          "name": "dg_users_phone__key"
+        },
+        "dg_users_email__key": {
+          "columns": [
+            "email_"
+          ],
+          "nullsNotDistinct": false,
+          "name": "dg_users_email__key"
+        }
+      },
+      "checkConstraints": {},
+      "policies": {},
+      "isRLSEnabled": false
+    },
+    "public.dg_quizzes": {
+      "name": "dg_quizzes",
+      "schema": "",
+      "columns": {
+        "id_": {
+          "name": "id_",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "uuid_generate_v7()"
+        },
+        "removed_": {
+          "name": "removed_",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "create_date_": {
+          "name": "create_date_",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "modify_date_": {
+          "name": "modify_date_",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "modify_user_id_": {
+          "name": "modify_user_id_",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "title_": {
+          "name": "title_",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "description_": {
+          "name": "description_",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "questions_": {
+          "name": "questions_",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "total_points_": {
+          "name": "total_points_",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "time_limit_": {
+          "name": "time_limit_",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 60
+        },
+        "user_id_": {
+          "name": "user_id_",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "create_user_id_": {
+          "name": "create_user_id_",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "idx_dg_quizzes_create_user": {
+          "name": "idx_dg_quizzes_create_user",
+          "columns": [
+            {
+              "expression": "create_user_id_",
+              "asc": true,
+              "nulls": "last",
+              "opclass": "uuid_ops",
+              "isExpression": false
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "where": "(removed_ = false)",
+          "with": {}
+        },
+        "idx_dg_quizzes_title": {
+          "name": "idx_dg_quizzes_title",
+          "columns": [
+            {
+              "expression": "title_",
+              "asc": true,
+              "nulls": "last",
+              "opclass": "text_ops",
+              "isExpression": false
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "where": "(removed_ = false)",
+          "with": {}
+        },
+        "idx_dg_quizzes_user": {
+          "name": "idx_dg_quizzes_user",
+          "columns": [
+            {
+              "expression": "user_id_",
+              "asc": true,
+              "nulls": "last",
+              "opclass": "uuid_ops",
+              "isExpression": false
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "where": "(removed_ = false)",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {},
+      "policies": {},
+      "isRLSEnabled": false
+    },
+    "public.dg_game_rooms": {
+      "name": "dg_game_rooms",
+      "schema": "",
+      "columns": {
+        "id_": {
+          "name": "id_",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "uuid_generate_v7()"
+        },
+        "removed_": {
+          "name": "removed_",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "create_date_": {
+          "name": "create_date_",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "modify_date_": {
+          "name": "modify_date_",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "modify_user_id_": {
+          "name": "modify_user_id_",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "create_user_id_": {
+          "name": "create_user_id_",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "user_id_": {
+          "name": "user_id_",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "pin_": {
+          "name": "pin_",
+          "type": "varchar(6)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "quiz_id_": {
+          "name": "quiz_id_",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "status_": {
+          "name": "status_",
+          "type": "varchar(50)",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "'waiting'"
+        },
+        "current_question_index_": {
+          "name": "current_question_index_",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "'-1'"
+        },
+        "start_time_": {
+          "name": "start_time_",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "question_start_time_": {
+          "name": "question_start_time_",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "idx_dg_game_rooms_quiz": {
+          "name": "idx_dg_game_rooms_quiz",
+          "columns": [
+            {
+              "expression": "quiz_id_",
+              "asc": true,
+              "nulls": "last",
+              "opclass": "uuid_ops",
+              "isExpression": false
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "where": "(removed_ = false)",
+          "with": {}
+        },
+        "idx_dg_game_rooms_user": {
+          "name": "idx_dg_game_rooms_user",
+          "columns": [
+            {
+              "expression": "user_id_",
+              "asc": true,
+              "nulls": "last",
+              "opclass": "uuid_ops",
+              "isExpression": false
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "where": "(removed_ = false)",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "dg_game_rooms_pin__key": {
+          "columns": [
+            "pin_"
+          ],
+          "nullsNotDistinct": false,
+          "name": "dg_game_rooms_pin__key"
+        }
+      },
+      "checkConstraints": {},
+      "policies": {},
+      "isRLSEnabled": false
+    },
+    "public.dg_participants": {
+      "name": "dg_participants",
+      "schema": "",
+      "columns": {
+        "id_": {
+          "name": "id_",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "uuid_generate_v7()"
+        },
+        "removed_": {
+          "name": "removed_",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "create_date_": {
+          "name": "create_date_",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "modify_date_": {
+          "name": "modify_date_",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "modify_user_id_": {
+          "name": "modify_user_id_",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "game_room_id_": {
+          "name": "game_room_id_",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "dara_id_": {
+          "name": "dara_id_",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "name_": {
+          "name": "name_",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "avatar_": {
+          "name": "avatar_",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "role_": {
+          "name": "role_",
+          "type": "varchar(50)",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "'student'"
+        },
+        "score_": {
+          "name": "score_",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "default": 0
+        },
+        "answers_": {
+          "name": "answers_",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "'[]'::jsonb"
+        },
+        "connected_": {
+          "name": "connected_",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": true
+        },
+        "joined_at_": {
+          "name": "joined_at_",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "CURRENT_TIMESTAMP"
+        }
+      },
+      "indexes": {
+        "idx_dg_participants_dara_id": {
+          "name": "idx_dg_participants_dara_id",
+          "columns": [
+            {
+              "expression": "dara_id_",
+              "asc": true,
+              "nulls": "last",
+              "opclass": "text_ops",
+              "isExpression": false
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "where": "(removed_ = false)",
+          "with": {}
+        },
+        "idx_dg_participants_game_room": {
+          "name": "idx_dg_participants_game_room",
+          "columns": [
+            {
+              "expression": "game_room_id_",
+              "asc": true,
+              "nulls": "last",
+              "opclass": "uuid_ops",
+              "isExpression": false
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "where": "(removed_ = false)",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {},
+      "policies": {},
+      "isRLSEnabled": false
+    },
+    "public.dg_quiz_results": {
+      "name": "dg_quiz_results",
+      "schema": "",
+      "columns": {
+        "id_": {
+          "name": "id_",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "uuid_generate_v7()"
+        },
+        "removed_": {
+          "name": "removed_",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "create_date_": {
+          "name": "create_date_",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "modify_date_": {
+          "name": "modify_date_",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "modify_user_id_": {
+          "name": "modify_user_id_",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "quiz_id_": {
+          "name": "quiz_id_",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "game_room_id_": {
+          "name": "game_room_id_",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "participant_id_": {
+          "name": "participant_id_",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "answers_": {
+          "name": "answers_",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "score_": {
+          "name": "score_",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "default": 0
+        },
+        "completed_at_": {
+          "name": "completed_at_",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "CURRENT_TIMESTAMP"
+        }
+      },
+      "indexes": {
+        "idx_dg_quiz_results_game_room": {
+          "name": "idx_dg_quiz_results_game_room",
+          "columns": [
+            {
+              "expression": "game_room_id_",
+              "asc": true,
+              "nulls": "last",
+              "opclass": "uuid_ops",
+              "isExpression": false
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "where": "(removed_ = false)",
+          "with": {}
+        },
+        "idx_dg_quiz_results_participant": {
+          "name": "idx_dg_quiz_results_participant",
+          "columns": [
+            {
+              "expression": "participant_id_",
+              "asc": true,
+              "nulls": "last",
+              "opclass": "uuid_ops",
+              "isExpression": false
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "where": "(removed_ = false)",
+          "with": {}
+        },
+        "idx_dg_quiz_results_quiz": {
+          "name": "idx_dg_quiz_results_quiz",
+          "columns": [
+            {
+              "expression": "quiz_id_",
+              "asc": true,
+              "nulls": "last",
+              "opclass": "uuid_ops",
+              "isExpression": false
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "where": "(removed_ = false)",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {},
+      "policies": {},
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "schemas": {},
+    "tables": {},
+    "columns": {}
+  },
+  "internal": {
+    "tables": {
+      "dg_game_rooms": {
+        "columns": {
+          "current_question_index_": {
+            "isDefaultAnExpression": true
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,1 +1,1 @@
-export const DRIZZLE = "drizzle";
+export const DRIZZLE = 'drizzle';

@@ -11,7 +11,7 @@ All URIs are relative to *http://localhost:8000*
 |[**authControllerSignUp**](#authcontrollersignup) | **POST** /api/auth/sign-up | |
 
 # **authControllerGetMyUserInfo**
-> object authControllerGetMyUserInfo()
+> AuthUserModel authControllerGetMyUserInfo()
 
 
 ### Example
@@ -34,7 +34,7 @@ This endpoint does not have any parameters.
 
 ### Return type
 
-**object**
+**AuthUserModel**
 
 ### Authorization
 
@@ -105,7 +105,7 @@ No authorization required
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **authControllerSignIn**
-> authControllerSignIn(signInReq)
+> AuthUserModel authControllerSignIn(signInReq)
 
 
 ### Example
@@ -136,7 +136,7 @@ const { status, data } = await apiInstance.authControllerSignIn(
 
 ### Return type
 
-void (empty response body)
+**AuthUserModel**
 
 ### Authorization
 
@@ -145,7 +145,7 @@ No authorization required
 ### HTTP request headers
 
  - **Content-Type**: application/json
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 
 ### HTTP response details

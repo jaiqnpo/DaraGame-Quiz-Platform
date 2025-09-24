@@ -26,6 +26,43 @@ import { BASE_PATH, COLLECTION_FORMATS, BaseAPI, RequiredError, operationServerM
 /**
  * 
  * @export
+ * @interface AuthUserModel
+ */
+export interface AuthUserModel {
+    /**
+     * 
+     * @type {string}
+     * @memberof AuthUserModel
+     */
+    'id': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof AuthUserModel
+     */
+    'phone': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof AuthUserModel
+     */
+    'firstname': string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof AuthUserModel
+     */
+    'lastname': string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof AuthUserModel
+     */
+    'patronymic': string | null;
+}
+/**
+ * 
+ * @export
  * @interface CreateUserReq
  */
 export interface CreateUserReq {
@@ -356,7 +393,7 @@ export const AuthApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async authControllerGetMyUserInfo(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<object>> {
+        async authControllerGetMyUserInfo(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthUserModel>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.authControllerGetMyUserInfo(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AuthApi.authControllerGetMyUserInfo']?.[localVarOperationServerIndex]?.url;
@@ -380,7 +417,7 @@ export const AuthApiFp = function(configuration?: Configuration) {
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async authControllerSignIn(signInReq: SignInReq, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
+        async authControllerSignIn(signInReq: SignInReq, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<AuthUserModel>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.authControllerSignIn(signInReq, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['AuthApi.authControllerSignIn']?.[localVarOperationServerIndex]?.url;
@@ -424,7 +461,7 @@ export const AuthApiFactory = function (configuration?: Configuration, basePath?
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        authControllerGetMyUserInfo(options?: RawAxiosRequestConfig): AxiosPromise<object> {
+        authControllerGetMyUserInfo(options?: RawAxiosRequestConfig): AxiosPromise<AuthUserModel> {
             return localVarFp.authControllerGetMyUserInfo(options).then((request) => request(axios, basePath));
         },
         /**
@@ -442,7 +479,7 @@ export const AuthApiFactory = function (configuration?: Configuration, basePath?
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        authControllerSignIn(signInReq: SignInReq, options?: RawAxiosRequestConfig): AxiosPromise<void> {
+        authControllerSignIn(signInReq: SignInReq, options?: RawAxiosRequestConfig): AxiosPromise<AuthUserModel> {
             return localVarFp.authControllerSignIn(signInReq, options).then((request) => request(axios, basePath));
         },
         /**

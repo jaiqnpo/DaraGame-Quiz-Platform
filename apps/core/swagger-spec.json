@@ -166,7 +166,14 @@
         },
         "responses": {
           "201": {
-            "description": ""
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthUserModel"
+                }
+              }
+            }
           }
         },
         "tags": [
@@ -317,6 +324,36 @@
           "otp"
         ]
       },
+      "AuthUserModel": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "firstname": {
+            "type": "string",
+            "nullable": true
+          },
+          "lastname": {
+            "type": "string",
+            "nullable": true
+          },
+          "patronymic": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "id",
+          "phone",
+          "firstname",
+          "lastname",
+          "patronymic"
+        ]
+      },
       "SignUpReq": {
         "type": "object",
         "properties": {
@@ -355,10 +392,6 @@
           "firstname",
           "isBot"
         ]
-      },
-      "AuthUserModel": {
-        "type": "object",
-        "properties": {}
       }
     }
   }
